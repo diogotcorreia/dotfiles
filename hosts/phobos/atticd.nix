@@ -40,7 +40,8 @@ in
       soft-delete-caches = false;
       require-proof-of-possession = true;
 
-      database.url = "postgresql:///${dbUser}";
+      # https://github.com/zhaofengli/attic/issues/352
+      database.url = "postgresql:///${dbUser}?user=${dbUser}";
 
       chunking = {
         nar-size-threshold = 65536; # chunk files that are 64 KiB or larger
