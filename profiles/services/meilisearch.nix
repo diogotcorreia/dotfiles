@@ -25,7 +25,6 @@ in
     listenPort = port;
     settings = {
       env = "production";
-      experimental_dumpless_upgrade = true;
     };
     masterKeyFile = config.age.secrets.meilisearchMasterKey.path;
   };
