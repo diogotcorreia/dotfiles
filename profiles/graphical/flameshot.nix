@@ -13,7 +13,6 @@
         antialiasingPinZoom = true;
         uploadWithoutConfirmation = false;
         predefinedColorPaletteLarge = true;
-        useGrimAdapter = true;
       };
     };
   };
