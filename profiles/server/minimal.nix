@@ -18,6 +18,16 @@
   # no need to manage sleep and powersaving
   powerManagement.enable = false;
 
+  # disable grub bloat (font, locales, splash image)
+  boot.loader.grub = {
+    font = null;
+    splashImage = null;
+    extraConfig = ''
+      set locale_dir=$prefix/locale
+      set lang=en_US
+    '';
+  };
+
   # disable all these tools I don't need on servers
   # nixos-rebuild is not needed as I have my own deploy script
   system.tools = {
