@@ -1,0 +1,11 @@
+diff --git a/src/modules/niri/workspace.cpp b/src/modules/niri/workspace.cpp
+index 6b56faaa..13b07853 100644
+--- a/src/modules/niri/workspace.cpp
++++ b/src/modules/niri/workspace.cpp
+@@ -26,6 +26,7 @@ Workspace::Workspace(const Json::Value& workspace_data, Workspaces& manager)
+   }
+ 
+   button_.add(box_);
++  box_.set_halign(Gtk::ALIGN_CENTER);
+   box_.pack_start(label_, false, false, 0);
+   box_.pack_start(taskbar_box_, false, false, 0);
