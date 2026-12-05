@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "Mincka";
   domain = "spotcast";
-  version = "6.6.0";
+  version = "6.6.8";
 
   src = fetchFromGitHub {
     owner = "Mincka";
     repo = "spotcast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NuFV0CIE7i19AVslcRnCaBm03Hc8qyvoP03VfaLR9BM=";
+    hash = "sha256-7JAmU5XStxiXb0IsVwH9QS6bSQV8l2+GqMe7WgnGKNE=";
   };
 
   propagatedBuildInputs = with python3Packages; [
