@@ -1,0 +1,13 @@
+diff --git a/server/index.js b/server/index.js
+index 9f5d7b8..e535936 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -4,6 +4,8 @@ import fs from "fs";
+ import PairDropServer from "./server.js";
+ import PairDropWsServer from "./ws-server.js";
+ 
++Object.freeze(Object.prototype);
++
+ // Handle SIGINT
+ process.on('SIGINT', () => {
+     console.info("SIGINT Received, exiting...")
