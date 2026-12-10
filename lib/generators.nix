@@ -29,6 +29,11 @@ let
       argsPkgs = {
         system = "x86_64-linux";
         config.allowUnfree = true;
+        config.problems.handlers = {
+          # Incorrectly marked as broken
+          # TODO: remove when https://github.com/NixOS/nixpkgs/pull/599887 reaches stable channel
+          flask-wtf.broken = "ignore";
+        };
       };
     in
     import inputs.nixpkgs (
