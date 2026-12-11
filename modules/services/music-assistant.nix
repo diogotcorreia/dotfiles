@@ -89,6 +89,7 @@ in
     services.nginx.virtualHosts = mkIf (cfg.externalDomain != null) {
       ${cfg.externalDomain} = {
         enableACME = true;
+        restrictToNebula = true;
         locations."/".proxyPass = "http://[::1]:${toString lib.my.ports.musicAssistantWeb}";
       };
     };

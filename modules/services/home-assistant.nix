@@ -200,6 +200,7 @@ in
     services.nginx.virtualHosts = mkIf (cfg.externalDomain != null) {
       ${cfg.externalDomain} = {
         enableACME = true;
+        restrictToNebula = true;
         locations."/".proxyPass = "http://[::1]:${toString cfg.config.http.server_port}";
       };
     };
