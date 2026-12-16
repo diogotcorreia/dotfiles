@@ -301,11 +301,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797400420,
+        "narHash": "sha256-172I6F4aQr3hI9yP4RK5djM72/xgyZ3RV0NwvHslQwM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "dab4bb3309c761dbe4c8fec6626053983fe8159c",
         "type": "github"
       },
       "original": {
