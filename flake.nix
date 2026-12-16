@@ -155,6 +155,10 @@
             nixpkgs-build-failure-notifier
             ;
           inherit (inputs.pwndbg.packages.x86_64-linux) pwndbg;
+
+          allNixosConfigurations = pkgs.linkFarm "all-systems" (
+            builtins.mapAttrs (_: cfg: cfg.config.system.build.toplevel) nixosConfigurations
+          );
         };
       };
 
