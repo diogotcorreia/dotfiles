@@ -27,7 +27,6 @@
 
     manageSieve = 4190;
 
-    changedetection-io = 5001;
     reposilite = 5100;
     mdnsGoogleCast = 5353;
     dnsmasq = 5354; # Dummy DNS server for MITM
