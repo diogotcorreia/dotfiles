@@ -11,13 +11,13 @@ let
   ] nixosConfigurations;
 
   targets = [
-    (config: config.services.stalwart.settings.metrics.prometheus.host)
+    (config: config.services.stalwart.prometheus-host)
   ];
 in
 {
   static_configs = lib.my.mkStaticConfigs hosts targets;
   relabel_configs = relabelInstance;
 
-  scheme = "https";
+  scheme = "http";
   metrics_path = "/metrics/prometheus";
 }

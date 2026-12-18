@@ -13,6 +13,7 @@ let
   domain = "diogotc.com";
   robotsDomain = "robots.${domain}"; # emails from services come from this subdomain
   stalwartDomain = "mail.${domain}";
+  metricsDomain = config.services.stalwart.prometheus-host;
   roundcubeDomain = "webmail.${domain}";
   mailDomains = [
     domain
@@ -264,15 +265,10 @@ in
           deny all;
         '';
       };
-      "metrics.${stalwartDomain}" = {
-        enableACME = true;
+      ${metricsDomain} = {
         locations."/metrics/prometheus" = {
           proxyPass = proxy;
-          # only allow connections from phobos
-          extraConfig = ''
-            allow 192.168.100.7;
-            deny all;
-          '';
+          restrictToPrometheus = true;
         };
       };
     }

@@ -244,6 +244,25 @@ let
         targets = lib.lists.flatten (builtins.map (target: target config) targets);
       }
     ) hosts;
+
+  /**
+    Synopsis: mkConstOption value
+
+    Create a module option that has a read-only string value.
+
+    Inputs:
+    - value: A string with the pre-defined value.
+
+    Output Format:
+    A module option.
+  */
+  mkConstOption =
+    value:
+    lib.mkOption {
+      type = lib.types.str;
+      default = value;
+      readOnly = true;
+    };
 in
 {
   inherit
@@ -253,5 +272,6 @@ in
     mkSecrets
     mkHosts
     mkStaticConfigs
+    mkConstOption
     ;
 }

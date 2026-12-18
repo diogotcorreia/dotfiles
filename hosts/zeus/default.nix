@@ -76,6 +76,12 @@
           }
           {
             # allow uptime server to ping services
+            port = lib.my.ports.http;
+            proto = "tcp";
+            group = "uptime";
+          }
+          {
+            # allow uptime server to ping services
             port = lib.my.ports.https;
             proto = "tcp";
             group = "uptime";

@@ -122,14 +122,24 @@ in
                     {
                       options = {
                         enableAuthelia = mkEnableOption "authenticating against authelia";
+                        restrictToPrometheus = mkEnableOption "only allow connections from the prometheus host";
+                        denyAll = mkEnableOption "disallow all connections";
                       };
                       config = {
                         # sane default: enable websockets support if reverse proxy
                         proxyWebsockets = mkDefault (config.proxyPass != null);
 
-                        extraConfig = mkIf config.enableAuthelia ''
-                          include ${autheliaAuthRequestConfig};
-                        '';
+                        extraConfig =
+                          lib.optionalString config.enableAuthelia ''
+                            include ${autheliaAuthRequestConfig};
+                          ''
+                          + lib.optionalString config.restrictToPrometheus ''
+                            allow 192.168.100.7;
+                            deny all;
+                          ''
+                          + lib.optionalString config.denyAll ''
+                            deny all;
+                          '';
                       };
                     }
                   )
