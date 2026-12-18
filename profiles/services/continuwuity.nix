@@ -94,6 +94,8 @@ in
           server = "${domainContinuwuity}:443";
         };
 
+        allow_prometheus_metrics = true;
+
         oauth = {
           compatibility_mode = "exclusive";
           oidc = {
@@ -133,6 +135,17 @@ in
           extraConfig = ''
             client_max_body_size ${toString cfg.settings.global.max_request_size};
           '';
+        };
+        "/_continuwuity/metrics" = {
+          denyAll = true;
+        };
+      };
+    };
+    ${cfg.prometheus-host} = {
+      locations = {
+        "/_continuwuity/metrics" = {
+          proxyPass = "http://unix:${cfg.settings.global.unix_socket_path}";
+          restrictToPrometheus = true;
         };
       };
     };
