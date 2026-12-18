@@ -16,6 +16,7 @@
     security.acme.cloudflare
     security.fail2ban
     security.secureboot
+    services.continuwuity
     services.dashy
     services.discord-bots.alt-urls-discord-bot
     services.esphome

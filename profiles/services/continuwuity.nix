@@ -1,4 +1,4 @@
-# Configuration for Conduit (Matrix Homeserver) on Hera
+# Configuration for Continuwuity (Matrix Homeserver) on Hera
 {
   config,
   lib,
@@ -8,10 +8,10 @@
 }:
 let
   cfg = config.services.matrix-continuwuity;
-  conduitDir = lib.my.toPrivateStateDirectory cfg.settings.global.database_path;
+  continuwuityDir = lib.my.toPrivateStateDirectory cfg.settings.global.database_path;
 
   serverName = "diogotc.com";
-  domainConduit = "m.diogotc.com";
+  domainContinuwuity = "m.diogotc.com";
   domainElement = "chat.diogotc.com";
 
   # https://web-docs.element.dev/Element%20Web/config.html
@@ -90,8 +90,8 @@ in
         admin_signal_execute = [ "server backup-database" ];
 
         well_known = {
-          client = "https://${domainConduit}";
-          server = "${domainConduit}:443";
+          client = "https://${domainContinuwuity}";
+          server = "${domainContinuwuity}:443";
         };
 
         oauth = {
@@ -124,7 +124,7 @@ in
   };
 
   services.nginx.virtualHosts = {
-    ${domainConduit} = {
+    ${domainContinuwuity} = {
       enableACME = true;
       enableCloudflareRealIp = true;
       locations = {
@@ -154,7 +154,7 @@ in
       client_name = "Matrix Continuwuity";
       client_secret = "$pbkdf2-sha512$310000$HqqdEf7nGa3J2RvVNs/4OQ$gfThmuGsAWtdejQtI4B2GD.vNuu4Jq/eozzjFUMBQ0f/GxpIhzoqxmE0bVSd8vNA1O5wd3/WIYBgmngdz9NAsw";
       redirect_uris = [
-        "https://${domainConduit}/_continuwuity/oidc/complete"
+        "https://${domainContinuwuity}/_continuwuity/oidc/complete"
       ];
       scopes = oauthScopes;
       policy = "two_factor";
@@ -173,7 +173,7 @@ in
   ];
 
   modules.impermanence.directories = [
-    conduitDir
+    continuwuityDir
   ];
 
   modules.services.restic = {
@@ -184,8 +184,8 @@ in
       ${pkgs.coreutils}/bin/sleep 5
     '';
     paths = [
-      "${conduitDir}/media"
-      "${conduitDir}/backups"
+      "${continuwuityDir}/media"
+      "${continuwuityDir}/backups"
     ];
   };
 
