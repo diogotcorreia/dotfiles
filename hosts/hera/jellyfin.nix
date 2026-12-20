@@ -35,6 +35,14 @@ let
   transmissionGroup = config.services.transmission.group;
 in
 {
+  age.secrets = {
+    bazarrOpensubtitlesPassword.file = secrets.host.bazarrOpensubtitlesPassword;
+    bazarrOpensubtitlesUsername.file = secrets.host.bazarrOpensubtitlesUsername;
+    diskstationSambaCredentials.file = secrets.host.diskstationSambaCredentials;
+    radarrApiKey.file = secrets.host.radarrApiKey;
+    sonarrApiKey.file = secrets.host.sonarrApiKey;
+  };
+
   # https://nixos.wiki/wiki/Accelerated_Video_Playback
   nixpkgs.overlays = [
     (_final: prev: {
@@ -102,7 +110,60 @@ in
   services.bazarr = {
     enable = true;
     settings = {
-      general.port = portBazarr;
+      general = {
+        ip = "::1";
+        port = portBazarr;
+        concurrent_jobs = 4;
+        dont_notify_manual_actions = true;
+
+        enabled_providers = [
+          "opensubtitlescom"
+          "embeddedsubtitles"
+        ];
+        use_radarr = true;
+        use_sonarr = true;
+
+        minimum_score = 1;
+        minimum_score_movie = 1;
+        movie_default_enabled = true;
+        movie_default_profile = 1; # sadly profiles are stateful (Languages -> Profiles)
+        serie_default_enabled = true;
+        serie_default_profile = 1; # sadly profiles are stateful (Languages -> Profiles)
+
+        # we extract embedded subs instead of using them directly
+        use_embedded_subs = false;
+      };
+      # disable automatic backups
+      backup.frequency = "Manually";
+
+      embeddedsubtitles = {
+        fallback_lang = "en";
+        hi_fallback = true;
+      };
+
+      opensubtitlescom = {
+        username._secret = config.age.secrets.bazarrOpensubtitlesUsername.path;
+        password._secret = config.age.secrets.bazarrOpensubtitlesPassword.path;
+        use_hash = true;
+      };
+
+      radarr = {
+        apikey._secret = config.age.secrets.radarrApiKey.path;
+        ip = "[::1]";
+        port = portRadarr;
+        base_url = "/";
+        full_update = "Daily";
+        full_update_hour = 5; # 05:00 am
+      };
+
+      sonarr = {
+        apikey._secret = config.age.secrets.sonarrApiKey.path;
+        ip = "[::1]";
+        port = portSonarr;
+        base_url = "/";
+        full_update = "Daily";
+        full_update_hour = 4; # 04:00 am
+      };
     };
   };
   services.flaresolverr = {
@@ -162,8 +223,6 @@ in
     wants = [ "postgresql.target" ];
     after = [ "postgresql.target" ];
   };
-
-  age.secrets.diskstationSambaCredentials.file = secrets.host.diskstationSambaCredentials;
 
   # NAS mounts
   fileSystems."/media/diskstation" = {
@@ -242,7 +301,7 @@ in
         autheliaHealthchecksPath = "/api/system/health";
         locations."/" = {
           enableAuthelia = true;
-          proxyPass = "http://127.0.0.1:${toString portBazarr}";
+          proxyPass = "http://[::1]:${toString portBazarr}";
         };
       };
     };
