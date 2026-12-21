@@ -228,16 +228,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1727451186,
-        "narHash": "sha256-7/8AI4iCjff2mWePgSffaKT+AxGlybp1faz+UWb5h10=",
+        "lastModified": 1736263838,
+        "narHash": "sha256-eJ3+2aq/Wa2kj3avOnQpyLqu5MrXKhlAHxqpAZ6CM5c=",
         "owner": "diogotcorreia",
         "repo": "lidl-to-grocy",
-        "rev": "be2ae2b444fe10c15a048f38585e1717cdd3cadd",
+        "rev": "b1c46a71970a5a106350812a13c3b0781755a63c",
         "type": "github"
       },
       "original": {
         "owner": "diogotcorreia",
-        "ref": "v1.3.0",
+        "ref": "v1.3.1",
         "repo": "lidl-to-grocy",
         "type": "github"
       }

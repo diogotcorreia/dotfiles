@@ -49,7 +49,7 @@
       inputs.nixpkgs-x86_64-darwin.follows = "";
     };
     lidl-to-grocy = {
-      url = "github:diogotcorreia/lidl-to-grocy?ref=v1.3.0";
+      url = "github:diogotcorreia/lidl-to-grocy?ref=v1.3.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     infra-keyval = {
