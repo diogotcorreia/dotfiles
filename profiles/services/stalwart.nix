@@ -36,6 +36,11 @@ in
 {
   age.secrets.smtp2goPassword.file = secrets.host.smtp2goPassword;
 
+  # Disable upstream module and instead use module in this repo.
+  disabledModules = [
+    "services/mail/stalwart.nix"
+  ];
+
   services.stalwart = {
     enable = true;
     package = pkgs.stalwart_0_15;
