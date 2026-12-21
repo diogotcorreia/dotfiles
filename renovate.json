@@ -1,15 +1,43 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "nix": {
-    "enabled": true
+    "enabled": true,
   },
   "extends": [
     "config:recommended",
     ":semanticCommits",
     ":semanticCommitTypeAll(chore)",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
   ],
   "lockFileMaintenance": {
-    "enabled": true
-  }
+    "enabled": true,
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update GitHub flake inputs with semver",
+      "managerFilePatterns": [
+        "flake.nix",
+      ],
+      "matchStrings": [
+        "(?<depName>[-\\w]+)\\s*=\\s*{\\s*url\\s*=\\s*\"github:(?<packageName>[-\\w]+\\/[-\\w]+)\\?ref=(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\";",
+      ],
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver",
+    },
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["flake.nix"],
+      "groupName": "flake-inputs",
+      "postUpgradeTasks": {
+        "commands": [
+          "nix --extra-experimental-features 'nix-command flakes' flake update -- {{{depName}}}"
+        ],
+        "installTools": { "nix": {} },
+        "executionMode": "update",
+      },
+    },
+  ],
 }
