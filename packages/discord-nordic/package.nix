@@ -13,6 +13,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "discord-nordic";
+  # renovate: datasource=github-tags depName=orblazer/discord-nordic versioning=semver
   version = "4.13.3";
 
   src = fetchFromGitHub {

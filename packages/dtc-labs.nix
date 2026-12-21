@@ -12,6 +12,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtc-labs";
+  # renovate: datasource=github-tags depName=diogotcorreia/dtc-labs versioning=semver
   version = "2.0.1";
   src = fetchFromGitHub {
     owner = "diogotcorreia";

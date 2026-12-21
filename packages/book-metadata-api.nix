@@ -17,6 +17,7 @@
 let
   pnpm = pnpm_11;
   pin = {
+    # renovate: datasource=github-tags depName=livraria-papelaria-espaco/book-metadata-api versioning=semver
     version = "3.4.4";
     srcHash = "sha256-Y7elvzoRWBxMC1RuMmRoeRVnIHvgoWqvQ0vkqc4cCMc=";
     pnpmHash = "sha256-4p8uz2xR5hF+enaH3y4QLPUZgj6WTVxAm19zboePIHc=";

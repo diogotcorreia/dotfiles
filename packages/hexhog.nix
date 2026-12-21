@@ -5,6 +5,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hexhog";
+  # renovate: datasource=github-tags depName=DVDTSB/hexhog versioning=semver
   version = "0.1.3";
 
   src = fetchFromGitHub {

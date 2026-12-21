@@ -25,6 +25,7 @@ let
 in
 php.buildComposerProject2 (finalAttrs: {
   pname = "pocket-grimoire";
+  # renovate: datasource=github-tags depName=diogotcorreia/pocket-grimoire versioning=loose
   version = "2026.05.07";
 
   src = applyPatches {

@@ -6,6 +6,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tasmota-decode-config";
+  # renovate: datasource=github-tags depName=tasmota/decode-config versioning=semver
   version = "15.6.0";
 
   src = fetchFromGitHub {

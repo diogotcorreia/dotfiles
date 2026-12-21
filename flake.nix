@@ -146,7 +146,12 @@
       # Packages are here so they are built by CI and cached
       packages = {
         x86_64-linux = pkgs.my // {
-          inherit (pkgs) dix restic-without-rclone;
+          inherit (pkgs)
+            dix
+            nix-update
+            renovate
+            restic-without-rclone
+            ;
           attic = pkgs.attic-client;
           inherit (inputs.infra-keyval.packages.x86_64-linux) infra-keyval;
           inherit (inputs.ist-discord-bot.packages.x86_64-linux) ist-discord-bot;

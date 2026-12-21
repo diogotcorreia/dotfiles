@@ -7,6 +7,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "alt-urls-discord-bot";
+  # renovate: datasource=github-tags depName=diogotcorreia/alt-urls-discord-bot versioning=semver
   version = "0.2.2";
 
   src = fetchFromGitHub {

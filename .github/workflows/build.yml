@@ -95,6 +95,7 @@ jobs:
           - alt-urls-discord-bot
           - attic
           - cybersec.flask-unsign
+          - cybersec.jwt-tool
           - cybersec.libdebug
           - cybersec.pycdc
           - formatter
@@ -104,6 +105,7 @@ jobs:
           - nixpkgs-build-failure-notifier
           - pwndbg
           - restic-without-rclone
+          - tasmota-decode-config
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

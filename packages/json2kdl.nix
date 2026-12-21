@@ -7,6 +7,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "json2kdl";
+  # renovate: datasource=github-tags depName=AgathaSorceress/json2kdl versioning=loose
   version = "0.3.0";
 
   src = fetchFromGitHub {

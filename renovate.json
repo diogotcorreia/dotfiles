@@ -25,6 +25,16 @@
       "datasourceTemplate": "github-tags",
       "versioningTemplate": "semver",
     },
+    {
+      "customType": "regex",
+      "description": "Update packages according to comment",
+      "managerFilePatterns": [
+        "/^packages/.*\\.nix$/",
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>[^\\s]+))?( registryUrl=(?<registryUrl>[^\\s]+))?\\s+version = \"(?<currentValue>.*)\";",
+      ],
+    },
   ],
   "packageRules": [
     {
@@ -33,9 +43,20 @@
       "groupName": "flake-inputs",
       "postUpgradeTasks": {
         "commands": [
-          "nix --extra-experimental-features 'nix-command flakes' flake update -- {{{depName}}}"
+          "nix flake update -- {{{depName}}}"
         ],
         "installTools": { "nix": {} },
+        "executionMode": "update",
+      },
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["/^packages/.*\\.nix$/"],
+      "groupName": "package-updates",
+      "postUpgradeTasks": {
+        "commands": [
+          "nix run .#nix-update -- --flake --version=skip --override-filename {{{packageFile}}} {{{replace '/' '.' (replace '^packages\\/([-\\w\\/]+?)(?:\\/package)?\\.nix$' '$1' packageFile)}}}"
+        ],
         "executionMode": "update",
       },
     },

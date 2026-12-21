@@ -6,6 +6,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "flask-unsign";
+  # renovate: datasource=github-tags depName=Paradoxis/Flask-Unsign versioning=semver
   version = "1.2.0";
 
   src = fetchFromGitHub {

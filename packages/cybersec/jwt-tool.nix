@@ -6,6 +6,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "jwt-tool";
+  # renovate: datasource=github-tags depName=ticarpi/jwt_tool versioning=semver
   version = "2.2.7";
 
   src = fetchFromGitHub {

@@ -15,6 +15,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "triton-bot";
+  # renovate: datasource=github-tags depName=tritonmc/triton-bot versioning=loose
   version = "4.0.2";
   src = fetchFromGitHub {
     owner = "tritonmc";
