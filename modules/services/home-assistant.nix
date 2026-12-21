@@ -34,8 +34,7 @@ in
 
         - Load `secrets.yaml` from agenix
         - Set `default_config`, `name`, `latitude`, `longitude`,
-          `elevation`, `unit_system`, `time_zone`, `frontend`,
-          `http.*` on config.yml.
+          `elevation`, `unit_system`, `time_zone`, `frontend` on config.yml.
         - Enable support for combined declarative and UI automations/scenes.
         - Configure impermanence
         - Configure backups
@@ -137,17 +136,6 @@ in
           time_zone = mkDefault config.time.timeZone;
         };
 
-        http = {
-          server_port = lib.my.ports.homeAssistant;
-          ip_ban_enabled = mkDefault true;
-          login_attempts_threshold = mkDefault 3;
-          use_x_forwarded_for = mkDefault true;
-          trusted_proxies = mkDefault [
-            "127.0.0.1"
-            "::1"
-          ];
-        };
-
         "automation manual" = [ ];
         "automation ui" = "!include automations.yaml";
         "scene manual" = [ ];
@@ -200,7 +188,7 @@ in
     services.nginx.virtualHosts = mkIf (cfg.externalDomain != null) {
       ${cfg.externalDomain} = {
         enableACME = true;
-        locations."/".proxyPass = "http://[::1]:${toString cfg.config.http.server_port}";
+        locations."/".proxyPass = "http://[::1]:${toString lib.my.ports.homeAssistant}";
       };
     };
   };

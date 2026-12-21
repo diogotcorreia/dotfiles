@@ -8,7 +8,7 @@
 }:
 let
   hassDomain = "ha.bro.diogotc.com";
-  hassPort = hassCfg.config.http.server_port;
+  hassPort = lib.my.ports.homeAssistant;
 
   massDomain = "ma.bro.diogotc.com";
   massPort = lib.my.ports.musicAssistantWeb;

@@ -7,7 +7,7 @@
 }:
 let
   hassDomain = "hass.diogotc.com";
-  hassPort = hassCfg.config.http.server_port;
+  hassPort = lib.my.ports.homeAssistant;
 
   massDomain = "ma.hera.diogotc.com";
 
