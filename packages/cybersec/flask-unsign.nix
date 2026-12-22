@@ -7,13 +7,13 @@
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "flask-unsign";
   # renovate: datasource=github-tags depName=Paradoxis/Flask-Unsign versioning=semver
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "Paradoxis";
     repo = "Flask-Unsign";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6V5R/wTjxYX894Ep/8G2Vz/v8ZpXlCLpxKuhGCs+Xa0=";
+    hash = "sha256-/WK3g6Ef3mSKeT3aaSAh5J8estUN4sNmM9Tq9An/18A=";
   };
 
   pyproject = true;
