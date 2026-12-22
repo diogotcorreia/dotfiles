@@ -7,13 +7,13 @@
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "jwt-tool";
   # renovate: datasource=github-tags depName=ticarpi/jwt_tool versioning=semver
-  version = "2.2.7";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "ticarpi";
     repo = "jwt_tool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-byLw1ppvRdppADufsxcRRxW0uyDT6Y0EDTCrw5hxK0Y=";
+    hash = "sha256-hro7Big55b26BW3hyr8pE7f8vq/ley+M4Yiuk9SJObg=";
   };
 
   dependencies = with python3Packages; [
