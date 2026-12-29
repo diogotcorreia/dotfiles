@@ -17,6 +17,10 @@ let
     };
     pyproject = true;
 
+    pythonRelaxDeps = [
+      "pydantic"
+    ];
+
     build-system = with python3Packages; [
       setuptools
       setuptools-scm
