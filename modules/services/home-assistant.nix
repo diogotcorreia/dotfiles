@@ -110,9 +110,23 @@ in
 
     services.home-assistant = {
       # Use package from nixos-unstable
-      package = pkgs.unstable.home-assistant.overrideAttrs (_old: {
-        doInstallCheck = false;
-      });
+      package =
+        (pkgs.unstable.home-assistant.override {
+          packageOverrides = final: prev: {
+            # Fix for build failure https://github.com/NixOS/nixpkgs/pull/608777
+            # TODO: remove when fixed
+            yeelight = prev.yeelight.overridePythonAttrs (
+              prevPythonAttrs:
+              assert prevPythonAttrs.pythonRelaxBuildSystem or [ ] == [ ];
+              {
+                pythonRelaxBuildSystem = [ "flit-core" ];
+              }
+            );
+          };
+        }).overrideAttrs
+          (_old: {
+            doInstallCheck = false;
+          });
 
       config = {
         zha = mkIf (cfg.customZhaQuirks != [ ]) {
