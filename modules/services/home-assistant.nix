@@ -112,7 +112,7 @@ in
       # Use package from nixos-unstable
       package =
         (pkgs.unstable.home-assistant.override {
-          packageOverrides = final: prev: {
+          packageOverrides = _final: prev: {
             # Fix for build failure https://github.com/NixOS/nixpkgs/pull/608777
             # TODO: remove when fixed
             yeelight = prev.yeelight.overridePythonAttrs (
