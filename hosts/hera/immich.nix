@@ -1,7 +1,9 @@
 # Configuration for Immich on Hera
 {
   config,
+  inputs,
   lib,
+  pkgs,
   secrets,
   ...
 }:
@@ -29,10 +31,19 @@ in
   age.secrets.immichClientSecret.file = secrets.host.immichClientSecret;
   age.secrets.immichSmtpPassword.file = secrets.host.immichSmtpPassword;
 
+  # Use module from nixos-unstable
+  disabledModules = [
+    "services/web-apps/immich.nix"
+  ];
+  imports = [
+    (inputs.nixpkgs-unstable + "/nixos/modules/services/web-apps/immich.nix")
+  ];
+
   services.immich = {
     inherit port;
 
     enable = true;
+    package = pkgs.unstable.immich; # TODO 27.05: move to stable
     mediaLocation = photosLocation;
 
     settings = {
