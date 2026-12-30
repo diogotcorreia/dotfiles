@@ -1,0 +1,68 @@
+diff --git a/esphome_device_builder/device_builder.py b/esphome_device_builder/device_builder.py
+index 0bf48f722..2ec1c78d6 100644
+--- a/esphome_device_builder/device_builder.py
++++ b/esphome_device_builder/device_builder.py
+@@ -11,7 +11,9 @@ import asyncio
+ import contextlib
+ import html
+ import logging
+-from collections.abc import Callable
++import os
++import socket
++from collections.abc import Callable, Generator
+ from concurrent.futures import ThreadPoolExecutor
+ from functools import lru_cache, partial
+ from pathlib import Path
+@@ -391,6 +393,7 @@ class DeviceBuilder:
+         host: list[str],
+         port: int,
+         path: str | None = None,
++        sock: Generator[socket.socket, None, None] | None = None,
+     ) -> None:
+         """Serve *app* until stop, opening the serving gate once bound."""
+         # ``handle_signals=False``: keep our ``__main__`` SIGTERM/SIGBREAK trap
+@@ -406,6 +409,7 @@ class DeviceBuilder:
+             host=host,
+             port=port,
+             path=path,
++            sock=sock,
+             shutdown_timeout=_SHUTDOWN_TIMEOUT_SECONDS,
+             handle_signals=False,
+             print=self._print_banner_and_notify_serving,
+@@ -1111,11 +1115,34 @@ class DeviceBuilder:
+             ensure_single_host_for_ephemeral_port(hosts, settings.ingress_port, "--ingress-port")
+             self._run_web_app(app, host=hosts, port=settings.ingress_port)
+             return
++        sockets = self._get_systemd_sockets()
+         app = self.create_app()
+         self._mark_startup_phase("app")
+-        hosts = resolve_bind_host(settings.host) if settings.unix_socket is None else []
++        hosts = (
++            resolve_bind_host(settings.host)
++            if (settings.unix_socket is None and sockets is None)
++            else []
++        )
+         ensure_single_host_for_ephemeral_port(hosts, settings.port, "--port")
+-        self._run_web_app(app, host=hosts, port=settings.port, path=settings.unix_socket)
++        path = settings.unix_socket if sockets is None else None
++        self._run_web_app(app, host=hosts, port=settings.port, path=path, sock=sockets)
++
++    @staticmethod
++    def _get_systemd_sockets() -> Generator[socket.socket, None, None] | None:
++        def get_socket(fd):
++            s = socket.socket(fileno=fd)
++            s.set_inheritable(False)
++            return s
++
++        expected_pid = int(os.getenv("LISTEN_PID", "0"), 10)
++        if expected_pid != os.getpid():
++            return None
++
++        fd_count = int(os.getenv("LISTEN_FDS", "0"), 10)
++        if fd_count < 1:
++            return None
++
++        return (get_socket(fd) for fd in range(3, 3 + fd_count))
+ 
+     @staticmethod
+     def _get_frontend_dir() -> Path | None:

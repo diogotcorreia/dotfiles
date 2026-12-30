@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  lib,
   pkgs,
   ...
 }:
@@ -9,6 +8,7 @@ let
   domain = "esphome.${config.networking.hostName}.diogotc.com";
 
   stateDir = "/var/lib/esphome";
+  socket = "/run/esphome.sock";
 in
 {
   # Use module from nixos-unstable
@@ -22,7 +22,7 @@ in
   services.esphome = {
     enable = true;
     enableUnixSocket = true;
-    package = pkgs.unstable.esphome-device-builder;
+    package = pkgs.esphome-device-builder; # see overlays/esphome-device-builder
     trustedDomains = [ domain ];
 
     # Do not expose remote build to the network
@@ -38,7 +38,7 @@ in
       autheliaRules = "group:esphome-${config.networking.hostName}";
       locations."/" = {
         enableAuthelia = true;
-        proxyPass = "http://unix:/run/esphome/esphome.sock";
+        proxyPass = "http://unix:${socket}";
       };
     };
   };
@@ -61,14 +61,15 @@ in
       };
     };
 
-  # allow access to socket
-  # if user is not created as well, unit will not start, due to DynamicUser
-  users.users.esphome = lib.mkIf (config.services.nginx.enable) {
-    isSystemUser = true;
-    group = "esphome";
-  };
-  users.groups.esphome = lib.mkIf (config.services.nginx.enable) {
-    members = [ "nginx" ];
+  systemd.sockets.esphome = {
+    description = "ESPHome web socket";
+    wantedBy = [ "sockets.target" ];
+    listenStreams = [ socket ];
+    socketConfig = {
+      SocketUser = config.services.nginx.user;
+      SocketGroup = config.services.nginx.group;
+      SocketMode = "0660";
+    };
   };
 
   modules.impermanence.directories = [
