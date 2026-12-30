@@ -43,26 +43,15 @@ let
 in
 {
   # https://www.authelia.com/reference/guides/generating-secure-values/
-  age.secrets = builtins.listToAttrs (
-    map
-      (
-        name:
-        lib.nameValuePair name {
-          inherit (cfg) group;
-          owner = cfg.user;
-          file = secrets.host.${name};
-        }
-      )
-      [
-        "autheliaJwtSecret"
-        "autheliaLdapPassword"
-        "autheliaOidcHmacSecret"
-        "autheliaOidcIssuerPrivateKey"
-        "autheliaSessionSecret"
-        "autheliaSmtpPassword"
-        "autheliaStorageEncryptionKey"
-      ]
-  );
+  age.secrets = {
+    autheliaJwtSecret.file = secrets.host.autheliaJwtSecret;
+    autheliaLdapPassword.file = secrets.host.autheliaLdapPassword;
+    autheliaOidcHmacSecret.file = secrets.host.autheliaOidcHmacSecret;
+    autheliaOidcIssuerPrivateKey.file = secrets.host.autheliaOidcIssuerPrivateKey;
+    autheliaSessionSecret.file = secrets.host.autheliaSessionSecret;
+    autheliaSmtpPassword.file = secrets.host.autheliaSmtpPassword;
+    autheliaStorageEncryptionKey.file = secrets.host.autheliaStorageEncryptionKey;
+  };
 
   services.authelia.instances.dtc = {
     enable = true;
@@ -75,8 +64,9 @@ in
       storageEncryptionKeyFile = config.age.secrets.autheliaStorageEncryptionKey.path;
     };
     environmentVariables = {
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE = config.age.secrets.autheliaLdapPassword.path;
-      AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE = config.age.secrets.autheliaSmtpPassword.path;
+      # the nixos module doesn't support these secrets out of the box
+      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE = "%d/ldapPassword";
+      AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE = "%d/smtpPassword";
     };
     settings = {
       theme = "auto";
@@ -222,6 +212,10 @@ in
 
   systemd.services.authelia-dtc = {
     after = [ "lldap.service" ];
+    serviceConfig.LoadCredential = [
+      "ldapPassword:${config.age.secrets.autheliaLdapPassword.path}"
+      "smtpPassword:${config.age.secrets.autheliaSmtpPassword.path}"
+    ];
   };
 
   services.nginx.virtualHosts = {
