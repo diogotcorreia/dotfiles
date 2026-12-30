@@ -12,49 +12,15 @@ let
 
   serverName = "diogotc.com";
   domainContinuwuity = "m.diogotc.com";
-  domainElement = "chat.diogotc.com";
+  domainSable = "chat.diogotc.com";
 
-  # https://web-docs.element.dev/Element%20Web/config.html
-  elementConfig = {
-    default_server_name = serverName;
-    disable_custom_urls = true;
-    disable_guests = true;
-    disable_login_language_selector = false;
-    disable_3pid = true;
-    brand = "DTC's Element";
+  # https://sable.moe/docs/installation/self-hosting/#configuration
+  sableConfig = {
+    homeserverList = [ serverName ];
+    defaultHomeserver = 0;
+    allowCustomHomeservers = false;
 
-    integrations_ui_url = "https://scalar.vector.im/";
-    integrations_rest_url = "https://scalar.vector.im/api";
-    integrations_widgets_urls = [
-      "https://scalar.vector.im/_matrix/integrations/v1"
-      "https://scalar.vector.im/api"
-      "https://scalar-staging.vector.im/_matrix/integrations/v1"
-      "https://scalar-staging.vector.im/api"
-      "https://scalar-staging.riot.im/scalar/api"
-    ];
-    integrations_jitsi_widget_url = "https://scalar.vector.im/api/widgets/jitsi.html";
-
-    default_country_code = "PT";
-
-    show_labs_settings = true;
-    features = { };
-    default_federate = true;
-    default_theme = "dark";
-    room_directory = {
-      servers = [ "diogotc.com" ];
-    };
-    setting_defaults = {
-      breadcrumbs = true;
-    };
-    jitsi = {
-      preferred_domain = "meet.element.io";
-    };
-    element_call = {
-      url = "https://call.element.io";
-      participant_limit = 8;
-      brand = "Element Call";
-    };
-    map_style_url = "https://api.maptiler.com/maps/streets/style.json?key=fU3vlMsMn4Jb6dnEIFsx";
+    branding.name = "DTC's Sable";
   };
 
   oauthClientId = "EAQV7ZOTs4lWrnCwfyFzCJUNWquGWkVWPe4GOQjcTu~~St2XlVD7qLULZsSqBEpBBeE8KZOp";
@@ -149,15 +115,17 @@ in
         };
       };
     };
-    ${domainElement} =
+    ${domainSable} =
       let
-        elementPkg = pkgs.element-web.override {
-          conf = elementConfig;
+        # TODO 27.05: use from stable
+        sablePkg = pkgs.unstable.sable-next.override {
+          conf = sableConfig;
         };
       in
       {
         enableACME = true;
-        root = elementPkg;
+        root = sablePkg;
+        locations."/".tryFiles = "$uri $uri/ /index.html";
       };
   };
 
