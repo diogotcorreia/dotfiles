@@ -159,5 +159,11 @@ in
         allowedTCPPorts = getPorts tcpPorts;
         allowedUDPPorts = getPorts udpPorts;
       };
+
+    # prevent dhcpcd from messing with the nebula interface
+    # if unset, dhcpcd would remove the ip from the interface when dhcpcd.service is stopped
+    networking.dhcpcd.denyInterfaces = [
+      config.services.nebula.networks.nebula0.tun.device
+    ];
   };
 }
