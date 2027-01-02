@@ -1,0 +1,12 @@
+diff --git a/config/initializers/geocoder.rb b/config/initializers/geocoder.rb
+index 949f72e86..b2d92dbf1 100644
+--- a/config/initializers/geocoder.rb
++++ b/config/initializers/geocoder.rb
+@@ -7,6 +7,7 @@ settings = {
+   cache: Redis.new(url: ENV['REDIS_URL'], db: ENV.fetch('RAILS_CACHE_DB', 0)),
+   always_raise: :all,
+   http_headers: {
++    'Sec-Fetch-Site' => "same-origin",
+     'User-Agent' => "Dawarich #{APP_VERSION} (https://dawarich.app)"
+   },
+   cache_options: {
