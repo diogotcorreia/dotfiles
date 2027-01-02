@@ -207,6 +207,7 @@ mkSecrets [
       "healthchecksUrl"
       "immichClientSecret"
       "immichSmtpPassword"
+      "iotLocalApPassword"
       "istDelegateElectionFenixSecret"
       "nebulaCert"
       "nebulaKey"
