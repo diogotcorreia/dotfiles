@@ -40,7 +40,10 @@
     {
       "matchManagers": ["custom.regex"],
       "matchFileNames": ["flake.nix"],
-      "groupName": "flake-inputs",
+      "semanticCommits": "disabled",
+      "commitMessageAction": null,
+      "commitMessageTopic": "flake/{{{depName}}}:",
+      "commitMessageExtra": "{{{currentValue}}} -> {{{newValue}}}",
       "postUpgradeTasks": {
         "commands": [
           "nix flake update -- {{{depName}}}"
@@ -52,7 +55,10 @@
     {
       "matchManagers": ["custom.regex"],
       "matchFileNames": ["/^packages/.*\\.nix$/"],
-      "groupName": "package-updates",
+      "semanticCommits": "disabled",
+      "commitMessageAction": null,
+      "commitMessageTopic": "{{{replace '/' '.' (replace '^packages\\/([-\\w\\/]+?)(?:\\/package)?\\.nix$' '$1' packageFile)}}}:",
+      "commitMessageExtra": "{{{currentValue}}} -> {{{newValue}}}",
       "postUpgradeTasks": {
         "commands": [
           "nix run .#nix-update -- --flake --version=skip --override-filename {{{packageFile}}} {{{replace '/' '.' (replace '^packages\\/([-\\w\\/]+?)(?:\\/package)?\\.nix$' '$1' packageFile)}}}"
