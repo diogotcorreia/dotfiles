@@ -12,6 +12,7 @@
   "lockFileMaintenance": {
     "enabled": true,
   },
+  "prConcurrentLimit": 1,
   "customManagers": [
     {
       "customType": "regex",
