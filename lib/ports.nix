@@ -26,6 +26,9 @@
     lldapLdap = 3890;
 
     manageSieve = 4190;
+    rethinkHttps = 4443;
+    rethinkMqtts = 4444;
+    rethinkManagement = 4445;
 
     reposilite = 5100;
     mdnsGoogleCast = 5353;

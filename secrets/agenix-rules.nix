@@ -219,6 +219,7 @@ mkSecrets [
       "resticPassword"
       "resticSshConfig"
       "resticSshKey"
+      "rethinkMqttPassword"
       "sonarrApiKey"
       "transmissionProxySshConfig"
       "transmissionProxySshPassword"

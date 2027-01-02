@@ -42,6 +42,10 @@ in
   networking.firewall = {
     interfaces = {
       ${wlanInterface} = {
+        allowedTCPPorts = with lib.my.ports; [
+          rethinkHttps
+          rethinkMqtts
+        ];
         allowedUDPPorts = with lib.my.ports; [
           dhcpServer
           dhcpClient
@@ -81,9 +85,12 @@ in
   };
 
   # Force DNS queries to go through dnsmasq
+  # Redirect lg-rethink ports
   networking.nftables.tables."nixos-nat".content = lib.mkAfter ''
     chain pre {
       iifname "${wlanInterface}" udp dport 53 redirect to :${toString lib.my.ports.dnsmasq}
+      iifname "${wlanInterface}" tcp dport 443 redirect to :${toString lib.my.ports.rethinkHttps}
+      iifname "${wlanInterface}" tcp dport 8883 redirect to :${toString lib.my.ports.rethinkMqtts}
     }
   '';
 
