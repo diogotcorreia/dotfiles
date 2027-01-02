@@ -13,17 +13,17 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtc-labs";
   # renovate: datasource=github-tags depName=diogotcorreia/dtc-labs versioning=semver
-  version = "2.0.1";
+  version = "2.0.2";
   src = fetchFromGitHub {
     owner = "diogotcorreia";
     repo = "dtc-labs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mYrha328sxYwUXDi5tsuMsuxVm3JZfkk1YZ1GfRNzSs=";
+    hash = "sha256-gIrwGfAGkv7x4dcDL9ulvsRpEevEMdPJaZezfQi6LXs=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";
-    sha256 = "sha256-6+PYPUjK9IzhLHksZNoLMYQ8XgzerOWYGZW5hbm3nW8=";
+    sha256 = "sha256-qogEiLVmLeQD2HsdGLmTtdWgUOJvfp3huALWi2rbD9o=";
   };
 
   nativeBuildInputs = [
