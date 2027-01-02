@@ -20,6 +20,7 @@
     services.dashy
     services.discord-bots.alt-urls-discord-bot
     services.esphome
+    services.lg-rethink
     services.nginx.common
     shell.zellij
   ];

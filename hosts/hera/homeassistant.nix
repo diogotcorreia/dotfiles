@@ -95,6 +95,13 @@ in
             acl = [ "readwrite #" ]; # allow read/write access to all topics
             hashedPassword = "$7$101$N0xrlJHorZ4ACqpI$HPs/OppCXgXDxaFJZTFNLYUHi1oGrrsYpXyTyoX3QZ0jWADSQTf4ZvZHVl4xKxu3SI5padp7cdo4Xjpt87Vf7Q==";
           };
+          rethink = {
+            acl = [
+              "readwrite homeassistant/#"
+              "readwrite rethink/#"
+            ];
+            hashedPassword = "$7$20000$GzHp/sL7/3RIzQH+74sObbzdn7MFzGvr2KAlM0GEOXcAOAJdJrH1eNYSHavRuyF0woV5B0nymeZuY5pwtxPfDw==$7e5NZ3s6/mWgEgjpjzVsQ0C88IOHDeUqVaS3YzR2CmAHAFzI/zXGipJhS6v6KmXlSRuDwLiX0fey41JyJIbYkA==";
+          };
         };
         port = mqttPort;
       }
