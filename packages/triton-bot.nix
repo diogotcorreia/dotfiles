@@ -16,12 +16,12 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "triton-bot";
   # renovate: datasource=github-tags depName=tritonmc/triton-bot versioning=loose
-  version = "4.0.2";
+  version = "4.0.3";
   src = fetchFromGitHub {
     owner = "tritonmc";
     repo = "triton-bot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NMW/Z7Ga5j+keL+VuuJw8uMwuSjzDpPMkVe3eoQ+Q4Y=";
+    hash = "sha256-Ik8UuQVodWS9iNhL1ErtpbXNXdxNTrITDTNflLDNaHM=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     fetcherVersion = 3;
-    hash = "sha256-pvBoSjY7SQVkdnotEW0puPtm3bFSIXKKPDeCORoZt8Y=";
+    hash = "sha256-Yk+CEZ1yfQpDdOlnkgouNbM6LmPysozAvJjATWNvrtI=";
   };
 
   nativeBuildInputs = [
