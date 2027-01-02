@@ -14,6 +14,17 @@ in
     settings = {
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
+
+      PerSourceNetBlockSize = "24:64";
+      PerSourcePenalties = lib.concatStringsSep " " [
+        "crash:12h"
+        "authfail:1m"
+        "invaliduser:1h"
+        "noauth:5s"
+        "max:24h"
+        "min:10s"
+      ];
+      PerSourcePenaltyExemptList = "192.168.100.0/24"; # nebula subset
     };
     ports = [ lib.my.ports.ssh ];
 
